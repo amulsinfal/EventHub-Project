@@ -1,0 +1,11 @@
+{
+    "validCredential": {
+        "email": "johnDoe@email.com",
+        "password": "JohnDoe@123!"
+    },
+    "invalidCredential" : {
+        "email": "johnDoe@email.com",
+        "password": "invalid_pass",
+        "errorMessage":"Invalid email or password"
+    }
+}
