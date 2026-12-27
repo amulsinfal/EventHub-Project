@@ -16,7 +16,7 @@ EventHub is a real event-ticketing platform for playwright automation practice. 
 ## Project Architecture & Folder Structure:   
 This project follows the **Page Object Model (POM)** design pattern to separate page locators and user actions from test scripts.  
   
-<img width="316" height="444" alt="image" src="https://github.com/user-attachments/assets/b500e8ae-ce76-448c-9d07-d81e1844c097" />
+<img width="319" height="518" alt="image" src="https://github.com/user-attachments/assets/21832d1f-16be-490b-b351-1cd9d71330de" />
 
 ---
 
@@ -24,12 +24,18 @@ This project follows the **Page Object Model (POM)** design pattern to separate 
 * **`pages/`**: Contains Page Object classes representing individual web pages and components:
   * `LoginPage.js` – Locators and methods for user authentication.
   * `HomePage.js` – Locators and methods for browsing and interacting with events.
+  * `EventsPage.js` – Locators and methods for Search box, category/city dropdowns, filter resets, and event card details.
+  * `EventBookingPage.js` – Locators and methods for getting Event detail headings and ticket pricing on the booking screen.
   * `POManager.js` – Central manager that initializes and provides access to all Page Object instances.
 * **`tests/`**: Contains the Playwright test suites (`*.spec.js`).
   * `validLogin.spec.js` – Validates successful user login with valid credentials.
   * `invalidLogin.spec.js` – Verifies error handling and validation messages for invalid login attempts.
   * `guard.spec.js` – Tests automatic redirection to the login page for unauthenticated users.
+  * `filteredSearch.spec.js` – Filters a specific event and verifies matching title and price on the booking page.
+  * `catalog.spec.js` – Searches/filters events, clears filters, and checks all displayed event cards.
 * **`utils/`**: Contains external test data files (`*.json`).
+  * `loginTestData.json` – Valid and invalid user credentials.
+  * `eventsTestData.json` – Search keywords, category/city filters, and expected event details.
 * **`.github/workflows/`**: Contains GitHub Actions CI/CD pipeline configurations for automated test execution.
 * **`playwright.config.js`**: Global Playwright configuration file (browsers, timeouts, reporters, and environment settings).
 
