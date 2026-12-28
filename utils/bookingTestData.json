@@ -1,0 +1,28 @@
+[
+  {
+    "title": "World Tech Summit",
+    "searchText": "World",
+    "category": "Conference",
+    "city": "Hyderabad",
+    "quantity": 1,
+    "customer": {
+      "name": "Jane Doe",
+      "email": "janedoe@email.com",
+      "phone": "9987878776"
+    },
+    "expectedRefund": "Eligible for refund."
+  },
+  {
+    "title": "Dilli Diwali Mela",
+    "searchText": "Dilli",
+    "category": "Festival",
+    "city": "Delhi",
+    "quantity": 2,
+    "customer": {
+      "name": "John Doe",
+      "email": "johndoe@email.com",
+      "phone": "8779717955"
+    },
+    "expectedRefund": "Not eligible for refund."
+  }
+]

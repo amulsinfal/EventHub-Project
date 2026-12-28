@@ -23,6 +23,6 @@ test('Search an Event', async ({ page }) => {
     await poManager.eventsPage.clickBookNow(eventsDataset.expectedTitle);
     await expect(page).toHaveURL(/\/events/);
 
-    await expect(poManager.eventBookingPage.eventTitle).toHaveText(titleOnCard);
-    expect(await poManager.eventBookingPage.getEventPrice()).toBe(ticketPriceOnCard);
+    await expect(poManager.eventDetailsPage.eventTitle).toHaveText(titleOnCard);
+    expect(await poManager.eventDetailsPage.getEventPrice()).toBe(ticketPriceOnCard);
 });

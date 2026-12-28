@@ -1,7 +1,9 @@
 const { LoginPage } = require('./LoginPage');
 const { HomePage } = require('./HomePage');
 const { EventsPage } = require('./EventsPage');
-const { EventBookingPage } = require('./EventBookingPage');
+const { EventDetailsPage } = require('./EventDetailsPage');
+const { BookingsPage } = require('./BookingsPage');
+const { BookingDetailsPage } = require('./BookingDetailsPage');
 
 class POManager {
 
@@ -10,7 +12,9 @@ class POManager {
         this.loginPage = new LoginPage(this.page);
         this.homePage = new HomePage(this.page);
         this.eventsPage = new EventsPage(this.page);
-        this.eventBookingPage = new EventBookingPage(this.page);
+        this.eventDetailsPage = new EventDetailsPage(this.page);
+        this.bookingsPage = new BookingsPage(this.page);
+        this.bookingDetailsPage = new BookingDetailsPage(this.page);
     }
 
     getLoginPage() {
@@ -26,8 +30,17 @@ class POManager {
     }
 
     getEventBookingPage() {
-        return this.eventBookingPage;
+        return this.eventDetailsPage;
     }
+
+    getEventBookingPage() {
+        return this.bookingsPage;
+    }
+
+    getBookingDetailsPage() {
+        return this.bookingDetailsPage;
+    }
+
 }
 
 module.exports = { POManager };

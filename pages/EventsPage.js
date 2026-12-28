@@ -10,27 +10,23 @@ class EventsPage {
         this.eventPrice = this.eventCard.locator('.flex.items-center p').filter({ hasText: '$' });
         this.eventSeat = this.eventCard.locator('.flex.items-center span').filter({ hasText: 'seat' });
         this.eventTitle = this.eventCard.getByRole('heading');
-        this.bookNowButton = this.eventCard.getByRole('link', { name: 'Book Now', exact: true })
+        this.bookNowButton = this.eventCard.getByRole('link', { name: 'Book Now', exact: true });
     }
 
     async searchEvent(searchText) {
         await this.searchBox.fill(searchText);
-        await this.page.waitForLoadState('networkidle');
     }
 
     async selectCategory(categoryOption) {
         await this.categoryDropdown.selectOption(categoryOption);
-        await this.page.waitForLoadState('networkidle');
     }
 
     async selectCity(cityOption) {
         await this.cityDropdown.selectOption(cityOption);
-        await this.page.waitForLoadState('networkidle');
     }
 
     async clickClearFilter() {
         await this.clearFilterButton.click();
-        await this.page.waitForLoadState('networkidle');
     }
 
     async getEventTitle() {
@@ -42,11 +38,12 @@ class EventsPage {
     }
 
     async clickBookNow(eventTitle) {
-        await this.eventCard.filter({has: this.page.getByRole('heading', { name: eventTitle })}).getByRole('link', { name: 'Book Now', exact: true }).click();
+        await this.eventCard.first().waitFor({ state: 'visible' });
+        await this.eventCard.filter({ has: this.page.getByRole('heading', { name: eventTitle, exact: true }) }).getByRole('link', { name: 'Book Now', exact: true }).click();
     }
 
-    async getEventCount(){
-        await this.eventCard.last().waitFor({state:'visible'});
+    async getEventCount() {
+        await this.eventCard.last().waitFor({ state: 'visible' });
         return await this.eventCard.count();
     }
 
