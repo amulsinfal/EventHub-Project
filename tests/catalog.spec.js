@@ -1,17 +1,14 @@
 const { test, expect } = require('@playwright/test');
 const { customTest } = require('../fixtures/CustomFixtures.js')
-const loginDataset = JSON.parse(JSON.stringify(require("../utils/loginTestData.json")));
-const eventsDataset = JSON.parse(JSON.stringify(require("../utils/eventsTestData.json")));
 
-customTest('Verify all event titles and Book now button', async ({ poManager }) => {
-    //const poManager = new POManager(page);
+customTest('Verify all event titles and Book now button', async ({ poManager, testData }) => {
     await poManager.loginPage.navigateToLogin();
-    await poManager.loginPage.signIn(loginDataset.validCredential.email, loginDataset.validCredential.password);
+    await poManager.loginPage.signIn(testData.loginData.validCredential.email, testData.loginData.validCredential.password);
     await poManager.homePage.clickOnEvents();
 
-    await poManager.eventsPage.searchEvent(eventsDataset.searchText);
-    await poManager.eventsPage.selectCategory(eventsDataset.category);
-    await poManager.eventsPage.selectCity(eventsDataset.city);
+    await poManager.eventsPage.searchEvent(testData.eventData.searchText);
+    await poManager.eventsPage.selectCategory(testData.eventData.category);
+    await poManager.eventsPage.selectCity(testData.eventData.city);
 
     await expect(poManager.eventsPage.eventCard).toHaveCount(1);
     await poManager.eventsPage.clickClearFilter();

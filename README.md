@@ -37,7 +37,7 @@ This project follows the **Page Object Model (POM)** design pattern to separate 
   * `loginTestData.json` – Valid and invalid user credentials.
   * `eventsTestData.json` – Search keywords, category/city filters, and expected event details.
 - **fixtures/** : Contains custom Playwright test fixtures extending the base `test` object:
-    - CustomFixtures.js – contains the `poManager` fixture that initializes `POManager` instance and is directly sent to test specs.
+    - CustomFixtures.js – contains the `poManager` fixture that initializes `POManager` instance and is directly sent to test specs, contains the `testData` fixture that loads test data from `utils/` and is directly sent to the test specs.  
 * **`.github/workflows/`**: Contains GitHub Actions CI/CD pipeline configurations for automated test execution.
 * **`playwright.config.js`**: Global Playwright configuration file (browsers, timeouts, reporters, and environment settings).
 

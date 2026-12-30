@@ -1,25 +1,23 @@
-const { test, expect } = require('@playwright/test');
+const { expect } = require('@playwright/test');
 const { customTest } = require ('../fixtures/CustomFixtures.js')
-const loginDataset = JSON.parse(JSON.stringify(require("../utils/loginTestData.json")));
-const eventsDataset = JSON.parse(JSON.stringify(require("../utils/eventsTestData.json")));
 
-customTest('booking with empty data', async ({ poManager }) => {
+customTest('booking with empty data', async ({ poManager, testData }) => {
     await poManager.loginPage.navigateToLogin();
-    await poManager.loginPage.signIn(loginDataset.validCredential.email, loginDataset.validCredential.password);
+    await poManager.loginPage.signIn(testData.loginData.validCredential.email, testData.loginData.validCredential.password);
     await poManager.homePage.clickOnEvents();
-    await poManager.eventsPage.searchEvent(eventsDataset.searchText);
-    await poManager.eventsPage.selectCategory(eventsDataset.category);
-    await poManager.eventsPage.selectCity(eventsDataset.city);
+    await poManager.eventsPage.searchEvent(testData.eventData.searchText);
+    await poManager.eventsPage.selectCategory(testData.eventData.category);
+    await poManager.eventsPage.selectCity(testData.eventData.city);
     await expect(poManager.eventsPage.eventCard).toHaveCount(1);
     await poManager.eventsPage.clickBookNow();
     // Clicking Confirm Booking
     await poManager.eventDetailsPage.clickConfirmBookingButton();
     // Asserting: validation message for Name
-    await expect(await poManager.eventDetailsPage.invalidName).toBeVisible();
+    await expect(poManager.eventDetailsPage.invalidName).toBeVisible();
     // Asserting: validation message for Email
-    await expect(await poManager.eventDetailsPage.invalidEmail).toBeVisible();
+    await expect(poManager.eventDetailsPage.invalidEmail).toBeVisible();
     // Asserting: validation message for Phone
-    await expect(await poManager.eventDetailsPage.invalidPhone).toBeVisible();
+    await expect(poManager.eventDetailsPage.invalidPhone).toBeVisible();
     // Asserting: Booking Confirmation not shown 
     await expect(poManager.eventDetailsPage.BookingConfirmed).not.toBeVisible();
 

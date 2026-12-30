@@ -1,12 +1,11 @@
-const { test, expect } = require('@playwright/test');
+const { expect } = require('@playwright/test');
 const { customTest } = require('../fixtures/CustomFixtures.js')
-const loginDataset = JSON.parse(JSON.stringify(require("../utils/loginTestData.json")));
 const bookingDataset = JSON.parse(JSON.stringify(require("../utils/bookingTestData.json")));
 
 for (const data of bookingDataset) {
-    customTest(`verify booking of tickets for ${data.title}`, async ({ poManager }) => {
+    customTest(`verify booking of tickets for ${data.title}`, async ({ poManager, testData }) => {
         await poManager.loginPage.navigateToLogin();
-        await poManager.loginPage.signIn(loginDataset.validCredential.email, loginDataset.validCredential.password);
+        await poManager.loginPage.signIn(testData.loginData.validCredential.email, testData.loginData.validCredential.password);
         await poManager.homePage.clickOnEvents();
         await poManager.eventsPage.searchEvent(data.searchText)
         await poManager.eventsPage.selectCategory(data.category);
@@ -39,18 +38,18 @@ for (const data of bookingDataset) {
         // Find the card by the stored reference
         await expect(poManager.bookingsPage.getBookingReference(storedBookingRef)).toBeVisible();
         // Asserting: status confirmed
-        expect(await poManager.bookingsPage.getBookingStatus(storedBookingRef)).toHaveText('confirmed')
+        await expect( poManager.bookingsPage.getBookingStatus(storedBookingRef)).toHaveText('confirmed')
         // Asserting: the event title
-        expect(await poManager.bookingsPage.getEventTitle(storedBookingRef)).toHaveText(data.title)
+        await expect( poManager.bookingsPage.getEventTitle(storedBookingRef)).toHaveText(data.title)
         // Asserting: the ticket count
         expect(await poManager.bookingsPage.getTicketCount(storedBookingRef)).toEqual(String(storedBookedTicketCount))
 
         // Opening booking details page
         await poManager.bookingsPage.clickViewDetails(storedBookingRef);
         // Asserting: the reference 
-        expect(await poManager.bookingDetailsPage.bookingRef).toHaveText(storedBookingRef);
+        await expect(poManager.bookingDetailsPage.bookingRef).toHaveText(storedBookingRef);
         // Asserting: the customer email
-        expect(await poManager.bookingDetailsPage.customerEmail).toHaveText(data.customer.email);
+        await expect(poManager.bookingDetailsPage.customerEmail).toHaveText(data.customer.email);
         // Asserting: total paid.
         expect(await poManager.bookingDetailsPage.getTotalPaid()).toEqual(expectedTotal);
 
