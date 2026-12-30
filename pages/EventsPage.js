@@ -40,6 +40,7 @@ class EventsPage {
     async clickBookNow(eventTitle) {
         await this.eventCard.first().waitFor({ state: 'visible' });
         await this.eventCard.filter({ has: this.page.getByRole('heading', { name: eventTitle, exact: true }) }).getByRole('link', { name: 'Book Now', exact: true }).click();
+        await this.page.waitForLoadState('networkidle');
     }
 
     async getEventCount() {

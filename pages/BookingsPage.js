@@ -4,6 +4,7 @@ class BookingsPage {
         this.page = page;
         this.bookingCard = page.locator('#booking-card');
         this.bookingRef = this.bookingCard.locator('.booking-ref');
+        this.myBookingsHeader = page.getByRole('heading', {name: 'My Bookings'});
     }
 
     getBookingReference(bookRef) {

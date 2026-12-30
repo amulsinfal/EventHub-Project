@@ -33,11 +33,15 @@ This project follows the **Page Object Model (POM)** design pattern to separate 
   * `guard.spec.js` – Tests automatic redirection to the login page for unauthenticated users.
   * `filteredSearch.spec.js` – Filters a specific event and verifies matching title and price on the booking page.
   * `catalog.spec.js` – Searches/filters events, clears filters, and checks all displayed event cards.
+  * `bookings.spec.js` – Opens `/bookings` directly via `signedInPage` and verifies the My Bookings view without visiting `/login`.
+  * `auth.setup.js` – Authenticates once before the test suite runs and saves storage state to `.auth/state.json`.
 * **`utils/`**: Contains external test data files (`*.json`).
   * `loginTestData.json` – Valid and invalid user credentials.
   * `eventsTestData.json` – Search keywords, category/city filters, and expected event details.
-- **fixtures/** : Contains custom Playwright test fixtures extending the base `test` object:
-    - CustomFixtures.js – contains the `poManager` fixture that initializes `POManager` instance and is directly sent to test specs, contains the `testData` fixture that loads test data from `utils/` and is directly sent to the test specs.  
+* **fixtures/** : Contains custom Playwright test fixtures extending the base `test` object:
+    - CustomFixtures.js – contains the `poManager` fixture that initializes `POManager` instance and is directly sent to test specs, contains the `testData` fixture that loads test data from `utils/` and is directly sent to the test specs,
+    contains `signedInPage` browser context loaded from `.auth/state.json` that closes on teardown.
+* **.auth/** : Stores the reusable browser session (`state.json`) generated once before UI tests run (excluded from version control via `.gitignore`).
 * **`.github/workflows/`**: Contains GitHub Actions CI/CD pipeline configurations for automated test execution.
 * **`playwright.config.js`**: Global Playwright configuration file (browsers, timeouts, reporters, and environment settings).
 

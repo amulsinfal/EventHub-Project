@@ -1,11 +1,9 @@
 const { test, expect } = require('@playwright/test');
 const { customTest } = require('../fixtures/CustomFixtures.js')
 
-customTest('Search an Event', async ({ poManager, testData }) => {
-    await poManager.getLoginPage().navigateToLogin();
-    await poManager.getLoginPage().signIn(testData.loginData.validCredential.email, testData.loginData.validCredential.password);
+customTest('Search an Event', async ({ signedInPage, poManager, testData }) => {
+    signedInPage.goto('/');
     await poManager.getHomePage().clickOnEvents();
-
     await poManager.getEventsPage().searchEvent(testData.eventData.searchText);
     await poManager.getEventsPage().selectCategory(testData.eventData.category);
     await poManager.getEventsPage().selectCity(testData.eventData.city);

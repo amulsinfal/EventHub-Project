@@ -3,14 +3,16 @@ const { customTest } = require('../fixtures/CustomFixtures.js')
 const bookingDataset = JSON.parse(JSON.stringify(require("../utils/bookingTestData.json")));
 
 for (const data of bookingDataset) {
-    customTest(`verify booking of tickets for ${data.title}`, async ({ poManager, testData }) => {
-        await poManager.loginPage.navigateToLogin();
-        await poManager.loginPage.signIn(testData.loginData.validCredential.email, testData.loginData.validCredential.password);
+    customTest(`verify booking of tickets for ${data.title}`, async ({ signedInPage, poManager }) => {
+        signedInPage.goto('/');
         await poManager.homePage.clickOnEvents();
         await poManager.eventsPage.searchEvent(data.searchText)
         await poManager.eventsPage.selectCategory(data.category);
         await poManager.eventsPage.selectCity(data.city);
         await poManager.eventsPage.clickBookNow(data.title);
+
+        // await expect(poManager.eventDetailsPage.fullNameTextbox).toBeVisible();
+
         await poManager.eventDetailsPage.fillBookingForm(data.quantity, data.customer.name, data.customer.email, data.customer.phone);
         await poManager.eventDetailsPage.clickConfirmBookingButton();
 
@@ -38,9 +40,9 @@ for (const data of bookingDataset) {
         // Find the card by the stored reference
         await expect(poManager.bookingsPage.getBookingReference(storedBookingRef)).toBeVisible();
         // Asserting: status confirmed
-        await expect( poManager.bookingsPage.getBookingStatus(storedBookingRef)).toHaveText('confirmed')
+        await expect(poManager.bookingsPage.getBookingStatus(storedBookingRef)).toHaveText('confirmed')
         // Asserting: the event title
-        await expect( poManager.bookingsPage.getEventTitle(storedBookingRef)).toHaveText(data.title)
+        await expect(poManager.bookingsPage.getEventTitle(storedBookingRef)).toHaveText(data.title)
         // Asserting: the ticket count
         expect(await poManager.bookingsPage.getTicketCount(storedBookingRef)).toEqual(String(storedBookedTicketCount))
 

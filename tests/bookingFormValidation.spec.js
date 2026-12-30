@@ -1,9 +1,12 @@
 const { expect } = require('@playwright/test');
 const { customTest } = require ('../fixtures/CustomFixtures.js')
 
-customTest('booking with empty data', async ({ poManager, testData }) => {
-    await poManager.loginPage.navigateToLogin();
-    await poManager.loginPage.signIn(testData.loginData.validCredential.email, testData.loginData.validCredential.password);
+customTest('booking with empty data', async ({ signedInPage, poManager, testData }) => {
+    // await poManager.loginPage.navigateToLogin();
+    // await poManager.loginPage.signIn(testData.loginData.validCredential.email, testData.loginData.validCredential.password);
+    // await poManager.homePage.clickOnEvents();
+
+    signedInPage.goto('/');
     await poManager.homePage.clickOnEvents();
     await poManager.eventsPage.searchEvent(testData.eventData.searchText);
     await poManager.eventsPage.selectCategory(testData.eventData.category);
