@@ -16,7 +16,7 @@ EventHub is a real event-ticketing platform for playwright automation practice. 
 ## Project Architecture & Folder Structure:   
 This project follows the **Page Object Model (POM)** design pattern to separate page locators and user actions from test scripts.  
   
-<img width="319" height="677" alt="image" src="https://github.com/user-attachments/assets/3c47f75d-c061-499c-a81e-93ceeafcc8bd" />
+<img width="322" height="821" alt="image" src="https://github.com/user-attachments/assets/95ca0272-7f9a-4f0e-bcc5-a0489cee048b" />
 
 ---
 
