@@ -16,7 +16,7 @@ EventHub is a real event-ticketing platform for playwright automation practice. 
 ## Project Architecture & Folder Structure:   
 This project follows the **Page Object Model (POM)** design pattern to separate page locators and user actions from test scripts.  
   
-<img width="319" height="518" alt="image" src="https://github.com/user-attachments/assets/21832d1f-16be-490b-b351-1cd9d71330de" />
+<img width="319" height="677" alt="image" src="https://github.com/user-attachments/assets/3c47f75d-c061-499c-a81e-93ceeafcc8bd" />
 
 ---
 
@@ -25,19 +25,24 @@ This project follows the **Page Object Model (POM)** design pattern to separate 
   * `LoginPage.js` – Locators and methods for user authentication.
   * `HomePage.js` – Locators and methods for browsing and interacting with events.
   * `EventsPage.js` – Locators and methods for Search box, category/city dropdowns, filter resets, and event card details.
-  * `EventBookingPage.js` – Locators and methods for getting Event detail headings and ticket pricing on the booking screen.
   * `POManager.js` – Central manager that initializes and provides access to all Page Object instances.
+  * `EventDetailsPage.js` –  Locators and methods for customer inputs, confirmation checks, and form validation errors.
+  * `BookingsPage.js` – Locators and methods for finding booking cards by reference ID, card status, title, and seat count.
+  * `BookingDetailsPage.js` – Locators and methods for checking payment totals, refund eligibility, and cancel bookings.
 * **`tests/`**: Contains the Playwright test suites (`*.spec.js`).
   * `validLogin.spec.js` – Validates successful user login with valid credentials.
   * `invalidLogin.spec.js` – Verifies error handling and validation messages for invalid login attempts.
   * `guard.spec.js` – Tests automatic redirection to the login page for unauthenticated users.
   * `filteredSearch.spec.js` – Filters a specific event and verifies matching title and price on the booking page.
   * `catalog.spec.js` – Searches/filters events, clears filters, and checks all displayed event cards.
+  * `bookTickes.spec.js` – Runs data-driven end-to-end bookings, verifies confirmation and detail screens, checks refunds, and cancels created bookings.
+  * `bookingFormValidation.spec.js` – Submits an empty booking form and verifies error messages without creating a booking.
   * `bookings.spec.js` – Opens `/bookings` directly via `signedInPage` and verifies the My Bookings view without visiting `/login`.
   * `auth.setup.js` – Authenticates once before the test suite runs and saves storage state to `.auth/state.json`.
 * **`utils/`**: Contains external test data files (`*.json`).
   * `loginTestData.json` – Valid and invalid user credentials.
   * `eventsTestData.json` – Search keywords, category/city filters, and expected event details.
+  * `bookingTestData.json` – Stores event search filters, ticket quantities, customer details, and expected refund results.
 * **fixtures/** : Contains custom Playwright test fixtures extending the base `test` object:
     - CustomFixtures.js – contains the `poManager` fixture that initializes `POManager` instance and is directly sent to test specs, contains the `testData` fixture that loads test data from `utils/` and is directly sent to the test specs,
     contains `signedInPage` browser context loaded from `.auth/state.json` that closes on teardown.
