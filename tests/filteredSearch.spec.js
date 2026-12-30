@@ -1,28 +1,27 @@
 const { test, expect } = require('@playwright/test');
-const { POManager } = require('../pages/POManager');
+const { customTest } = require('../fixtures/CustomFixtures.js')
 const loginDataset = JSON.parse(JSON.stringify(require("../utils/loginTestData.json")));
 const eventsDataset = JSON.parse(JSON.stringify(require("../utils/eventsTestData.json")));
 
-test('Search an Event', async ({ page }) => {
-    const poManager = new POManager(page);
-    await poManager.loginPage.navigateToLogin();
-    await poManager.loginPage.signIn(loginDataset.validCredential.email, loginDataset.validCredential.password);
-    await poManager.homePage.clickOnEvents();
+customTest('Search an Event', async ({ poManager }) => {
+    await poManager.getLoginPage().navigateToLogin();
+    await poManager.getLoginPage().signIn(loginDataset.validCredential.email, loginDataset.validCredential.password);
+    await poManager.getHomePage().clickOnEvents();
 
-    await poManager.eventsPage.searchEvent(eventsDataset.searchText);
-    await poManager.eventsPage.selectCategory(eventsDataset.category);
-    await poManager.eventsPage.selectCity(eventsDataset.city);
+    await poManager.getEventsPage().searchEvent(eventsDataset.searchText);
+    await poManager.getEventsPage().selectCategory(eventsDataset.category);
+    await poManager.getEventsPage().selectCity(eventsDataset.city);
 
-    await expect(poManager.eventsPage.eventCard).toHaveCount(1);
+    await expect(poManager.getEventsPage().eventCard).toHaveCount(1);
     const titleOnCard = await poManager.eventsPage.getEventTitle();
-    await expect(poManager.eventsPage.eventTitle).toHaveText(eventsDataset.expectedTitle);
-    await expect(poManager.eventsPage.eventPrice).toBeVisible();
-    const ticketPriceOnCard  = await poManager.eventsPage.getEventPrice();
-    await expect(poManager.eventsPage.eventSeat).toBeVisible();
+    await expect(poManager.getEventsPage().eventTitle).toHaveText(eventsDataset.expectedTitle);
+    await expect(poManager.getEventsPage().eventPrice).toBeVisible();
+    const ticketPriceOnCard = await poManager.getEventsPage().getEventPrice();
+    await expect(poManager.getEventsPage().eventSeat).toBeVisible();
 
-    await poManager.eventsPage.clickBookNow(eventsDataset.expectedTitle);
-    await expect(page).toHaveURL(/\/events/);
+    await poManager.getEventsPage().clickBookNow(eventsDataset.expectedTitle);
+    await expect(poManager.getEventsPage().getPageURL()).toMatch(/\/events/);
 
-    await expect(poManager.eventDetailsPage.eventTitle).toHaveText(titleOnCard);
-    expect(await poManager.eventDetailsPage.getEventPrice()).toBe(ticketPriceOnCard);
+    await expect(poManager.getEventDetailsPage().eventTitle).toHaveText(titleOnCard);
+    expect(await poManager.getEventDetailsPage().getEventPrice()).toBe(ticketPriceOnCard);
 });

@@ -1,10 +1,9 @@
 const { test, expect } = require('@playwright/test');
-const { POManager } = require('../pages/POManager');
+const { customTest } = require ('../fixtures/CustomFixtures.js')
 const loginDataset = JSON.parse(JSON.stringify(require("../utils/loginTestData.json")));
 const eventsDataset = JSON.parse(JSON.stringify(require("../utils/eventsTestData.json")));
 
-test('booking with empty data', async ({ page }) => {
-    const poManager = new POManager(page);
+customTest('booking with empty data', async ({ poManager }) => {
     await poManager.loginPage.navigateToLogin();
     await poManager.loginPage.signIn(loginDataset.validCredential.email, loginDataset.validCredential.password);
     await poManager.homePage.clickOnEvents();

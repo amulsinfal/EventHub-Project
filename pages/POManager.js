@@ -6,7 +6,7 @@ const { BookingsPage } = require('./BookingsPage');
 const { BookingDetailsPage } = require('./BookingDetailsPage');
 
 class POManager {
-
+    
     constructor(page) {
         this.page = page;
         this.loginPage = new LoginPage(this.page);
@@ -29,7 +29,7 @@ class POManager {
         return this.eventsPage;
     }
 
-    getEventBookingPage() {
+    getEventDetailsPage() {
         return this.eventDetailsPage;
     }
 

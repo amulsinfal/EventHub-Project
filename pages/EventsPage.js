@@ -47,6 +47,9 @@ class EventsPage {
         return await this.eventCard.count();
     }
 
+    getPageURL() {
+        return this.page.url();
+    }
 }
 
 module.exports = { EventsPage };
