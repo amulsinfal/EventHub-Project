@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 import path from 'path';
 const { POManager } = require('../pages/POManager');
 const loginDataset = JSON.parse(JSON.stringify(require("../utils/loginTestData.json")));
-const authFile = path.join(__dirname, '../playwright/.auth/state.json');
+const authFile = path.join(__dirname, './.auth/state.json');
 
 test('Initial Login', async ({ page }) => {
     // Perform authentication steps.

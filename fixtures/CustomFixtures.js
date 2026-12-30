@@ -8,7 +8,7 @@ exports.customTest = base.test.extend({
     //Add a signedInPage fixture that opens a new browser context from the saved state, 
     // hands its page to the test, and closes the context in teardown
     signedInPage: async ({ browser}, use)=>{
-        const context = await browser.newContext({ storageState: './playwright/.auth/state.json'})
+        const context = await browser.newContext({ storageState: './.auth/state.json'})
         const page = await context.newPage();
         await use(page);
         await context.close();
